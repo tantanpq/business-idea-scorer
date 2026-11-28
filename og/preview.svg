@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0f1420"/>
+  <rect x="28" y="28" width="1144" height="574" rx="24" fill="#182032" stroke="#2a3550"/>
+  <g font-family="IBM Plex Mono" font-weight="500">
+    <rect x="72" y="76" width="10" height="10" rx="2" fill="#5aa2ff"/>
+    <text x="98" y="90" font-size="20" letter-spacing="2" fill="#9aa7c2">EVIDENCE BEFORE INTUITION</text>
+    <text x="70" y="204" font-size="62" fill="#e8edf7">Business</text>
+    <text x="70" y="282" font-size="62" fill="#e8edf7">Idea Scorer</text>
+    <text x="72" y="348" font-size="23" fill="#9aa7c2">15 criteria. One clearer picture.</text>
+    <text x="72" y="390" font-size="23" fill="#9aa7c2">Find gaps. Plan your next test.</text>
+    <rect x="756" y="114" width="344" height="338" rx="18" fill="#0d1322" stroke="#2a3550"/>
+    <text x="788" y="162" font-size="18" letter-spacing="2" fill="#9aa7c2">ASSESS THE EVIDENCE</text>
+    <text x="788" y="258" font-size="66" fill="#5aa2ff">0</text>
+    <path d="M848 238h70m-14-12 14 12-14 12" fill="none" stroke="#5aa2ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="936" y="258" font-size="66" fill="#5aa2ff">100</text>
+    <g fill="#2a3550">
+      <rect x="788" y="300" width="280" height="10" rx="5"/>
+      <rect x="788" y="328" width="280" height="10" rx="5"/>
+      <rect x="788" y="356" width="280" height="10" rx="5"/>
+    </g>
+    <g fill="#5aa2ff">
+      <rect x="788" y="300" width="224" height="10" rx="5"/>
+      <rect x="788" y="328" width="142" height="10" rx="5"/>
+      <rect x="788" y="356" width="190" height="10" rx="5"/>
+    </g>
+    <text x="788" y="414" font-size="17" fill="#9aa7c2">SCORE + CONFIDENCE + GAPS</text>
+    <path d="M72 488h1028" stroke="#2a3550"/>
+    <text x="72" y="540" font-size="20" fill="#9aa7c2">Decision support, not a prediction.</text>
+    <text x="1100" y="540" text-anchor="end" font-size="20" fill="#5aa2ff">SPEC V4</text>
+  </g>
+</svg>

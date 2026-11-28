@@ -32,6 +32,8 @@ Unchecking the control immediately removes the key and consent marker from `loca
 
 ## Deploy (Vercel)
 
+Production: https://business-idea-scorer.vercel.app/
+
 Option A — static site: push this folder to a repo, import in Vercel as a static site (no build command, output = `.`).
 Option B — quick: `npx vercel` inside this folder.
 
@@ -52,13 +54,21 @@ The app is a single static page; the only runtime dependency is the user's own L
 
 ## Test
 
-`node test/run-test.js` — runs 2 sample ideas (1 strong, 1 weak) through Codex CLI as the judge and checks score discrimination (gap ≥ 15). See `TEST_REPORT.md`.
+Install development tools with `npm install`, then run `npm test` (Node 20 or newer). The suite runs all offline checks and explicitly skips the two live Codex judge runners. GitHub Actions runs the same suite on pushes and pull requests without secrets.
+
+Live runners require network access and an authenticated Codex CLI. To opt in manually, set `RUN_LIVE_JUDGE=1` in your shell before running either `node test/run-test.js` or `node test/run-test-v3.js` (PowerShell: `$env:RUN_LIVE_JUDGE="1"`). `npm test` always forces offline mode. Live runs can incur API usage and overwrite the recorded judge reports; they are excluded from CI.
+
+`node test/run-test.js` — with manual live opt-in, runs 2 sample ideas (1 strong, 1 weak) through Codex CLI as the judge and checks score discrimination (gap ≥ 15). See `TEST_REPORT.md`.
 `node test/test-missing-imputation.js` — deterministic regression test for the SPEC V4 missing-data rule (judge-omitted or MISSING-flagged criteria are imputed at 50, never dropped from the denominator).
 `node --test test/test-c14-strict.js` — deterministic regression tests for the owner-approved C14 rule: scores above 50 require actual results from separate channel tests; a testable hypothesis alone is capped at 50.
 
 `node --test test/test-api-key-storage.js` - deterministic storage-helper and page-wiring regression tests (fake keys, no network).
 
-There is no package manifest, build command, or configured lint command. The app is served directly as static HTML/JavaScript.
+There is no build script, runtime npm dependency, or configured lint command. The app is served directly as static HTML/JavaScript; `vercel.json` is unchanged.
+
+## Link preview image
+
+`npm run generate:og` regenerates the committed 1200x630 `og/preview.png` from `og/preview.svg` using the pinned development-only resvg renderer. The generator uses the bundled IBM Plex Mono font with system font loading disabled, so regeneration needs no network or installed fonts. The font comes from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/ibmplexmono); its SIL Open Font License is included in `og/fonts/OFL.txt`. Commit the regenerated PNG when changing the template.
 
 ## Support
 

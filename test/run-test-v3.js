@@ -5,6 +5,13 @@
  * BAD idea: weak market + adverse evidence.
  * Uses Codex CLI as the LLM judge. Historical V3-era test; the tool now implements SPEC V4.
  */
+if (process.env.RUN_LIVE_JUDGE !== "1") {
+  require("node:test").test("live Codex judge V3 discrimination and traction", {
+    skip: "Requires network and authenticated Codex CLI; set RUN_LIVE_JUDGE=1 for a manual live run."
+  }, () => {});
+  return;
+}
+
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");

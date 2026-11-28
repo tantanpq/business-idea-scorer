@@ -7,15 +7,13 @@
  * Run: node test/test-missing-imputation.js   (exit 0 = all pass)
  */
 const assert = require("node:assert");
+const { test: check } = require("node:test");
 const BM = require("../scoring-math.js");
 
 const ALL = BM.ORDER;
 function crit(id, score, status, q = 0.8, a = 0.9) {
   return { id, score, status: status || "observed", evidence: "ev", rationale: "why", q, a };
 }
-
-let passed = 0;
-function check(name, fn) { fn(); passed++; console.log("PASS", name); }
 
 // 1. Judge omits F3 entirely; the other 14 are observed at 75.
 check("omitted F3 is imputed at 50 with full weight", () => {
@@ -66,5 +64,3 @@ check("fully observed at 50 scores 50 with full coverage", () => {
   assert.strictEqual(r.coverage, 100);
   assert.strictEqual(r.errors.length, 0);
 });
-
-console.log(`\n${passed}/5 missing-data regression checks PASS`);
