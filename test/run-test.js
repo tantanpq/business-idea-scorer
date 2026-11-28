@@ -3,6 +3,13 @@
  * Uses Codex CLI as the LLM judge (same role as the browser app's API call).
  * Verifies: valid JSON output, correct math, and score discrimination.
  */
+if (process.env.RUN_LIVE_JUDGE !== "1") {
+  require("node:test").test("live Codex judge discrimination", {
+    skip: "Requires network and authenticated Codex CLI; set RUN_LIVE_JUDGE=1 for a manual live run."
+  }, () => {});
+  return;
+}
+
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");

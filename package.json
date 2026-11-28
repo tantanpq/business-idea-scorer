@@ -1,0 +1,12 @@
+{
+  "name": "business-idea-scorer",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node scripts/test.js",
+    "generate:og": "node scripts/generate-og.js"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  }
+}
